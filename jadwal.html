@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kelola Jadwal | RAG Assistant</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #020617, #0f172a, #1e293b);
+            color: #f8fafc;
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(255,255,255,0.04);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        header img {
+            width: 42px;
+            margin-right: 14px;
+        }
+
+        header h1 {
+            font-size: 22px;
+        }
+
+        /* MAIN */
+        main {
+            padding: 40px;
+        }
+
+        .title {
+            margin-bottom: 30px;
+        }
+
+        .title h2 {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .title p {
+            opacity: 0.8;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 30px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 18px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .card h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-size: 14px;
+            opacity: 0.85;
+        }
+
+        input, textarea {
+            width: 100%;
+            margin-top: 6px;
+            margin-bottom: 16px;
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #38bdf8;
+            border: none;
+            border-radius: 14px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background: #0ea5e9;
+        }
+
+        .schedule-item {
+            background: rgba(255,255,255,0.06);
+            padding: 16px;
+            border-radius: 14px;
+            margin-bottom: 12px;
+        }
+
+        .schedule-item h4 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .schedule-item span {
+            font-size: 13px;
+            opacity: 0.75;
+        }
+
+        .back {
+            margin-top: 35px;
+            text-align: center;
+        }
+
+        .back a {
+            color: #38bdf8;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="logo.png" alt="Logo">
+    <h1>RAG Personal Assistant</h1>
+</header>
+
+<main>
+    <div class="title">
+        <h2>📅 Kelola Jadwal</h2>
+        <p>Atur agenda dan aktivitas harian Anda secara terstruktur.</p>
+    </div>
+
+    <div class="container">
+        <!-- FORM INPUT -->
+        <div class="card">
+            <h3>Tambah Jadwal</h3>
+
+            <label>Tanggal</label>
+            <input type="date" id="date">
+
+            <label>Waktu</label>
+            <input type="time" id="time">
+
+            <label>Judul Kegiatan</label>
+            <input type="text" id="title" placeholder="Contoh: Rapat Proyek">
+
+            <label>Catatan</label>
+            <textarea rows="3" id="note" placeholder="Catatan tambahan (opsional)"></textarea>
+
+            <button onclick="addSchedule()">Simpan Jadwal</button>
+        </div>
+
+        <!-- LIST JADWAL -->
+        <div class="card">
+            <h3>Daftar Jadwal</h3>
+            <div id="scheduleList"></div>
+        </div>
+    </div>
+
+    <div class="back">
+        <a href="dashboard.html">← Kembali ke Dashboard</a>
+    </div>
+</main>
+
+<script>
+    function addSchedule() {
+        const date = document.getElementById("date").value;
+        const time = document.getElementById("time").value;
+        const title = document.getElementById("title").value;
+        const note = document.getElementById("note").value;
+
+        if (!date || !time || !title) {
+            alert("Tanggal, waktu, dan judul wajib diisi!");
+            return;
+        }
+
+        const list = document.getElementById("scheduleList");
+
+        const item = document.createElement("div");
+        item.className = "schedule-item";
+        item.innerHTML = `
+            <h4>${title}</h4>
+            <span>📅 ${date} | ⏰ ${time}</span>
+            <p style="margin-top:6px; font-size:14px; opacity:.8">${note}</p>
+        `;
+
+        list.prepend(item);
+
+        document.getElementById("date").value = "";
+        document.getElementById("time").value = "";
+        document.getElementById("title").value = "";
+        document.getElementById("note").value = "";
+    }
+</script>
+
+</body>
+</html>
+

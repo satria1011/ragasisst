@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard RAG Assistant</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a, #1e293b, #020617);
+            color: #f8fafc;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(255,255,255,0.04);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        header img {
+            width: 42px;
+            margin-right: 14px;
+        }
+
+        main {
+            padding: 50px 40px;
+        }
+
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 18px;
+            padding: 30px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            background: rgba(255,255,255,0.08);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="logo.png">
+    <h1>RAG Personal Assistant</h1>
+</header>
+
+<main>
+    <div class="menu">
+
+        <div class="card" onclick="goPage('jadwal.html')">
+            <h3>📅 Kelola Jadwal</h3>
+            <p>Atur agenda dan pengingat harian.</p>
+        </div>
+
+        <div class="card" onclick="goPage('ringkasan.html')">
+            <h3>📄 Ringkasan Harian</h3>
+            <p>Ringkas aktivitas & dokumen otomatis.</p>
+        </div>
+
+        <div class="card" onclick="goPage('chatbot.html')">
+            <h3>🤖 Chatbot RAG</h3>
+            <p>Tanya jawab berbasis dokumen.</p>
+        </div>
+
+        <div class="card" onclick="goPage('dokumen.html')">
+            <h3>📂 Manajemen Dokumen</h3>
+            <p>Upload dan kelola file.</p>
+        </div>
+
+        <div class="card" onclick="goPage('pengaturan.html')">
+            <h3>⚙️ Pengaturan</h3>
+            <p>Atur preferensi sistem.</p>
+        </div>
+
+        <div class="card" onclick="goPage('index.html')">
+            <h3>🏠 Kembali</h3>
+            <p>Ke halaman awal</p>
+        </div>
+
+    </div>
+</main>
+
+<script>
+    function goPage(page) {
+        window.location.href = page;
+    }
+</script>
+<footer>
+    © 2025 Manajemen Dokumen – Personal Assistant Berbasis RAG
+</footer>
+</body>
+</html>
+
+

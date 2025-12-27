@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Chatbot RAG Assistant</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg, #020617, #0f172a, #1e293b);
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        header {
+            padding: 18px 30px;
+            background: rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        header h1 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        /* CHAT AREA */
+        .chat-container {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .chat {
+            max-width: 900px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .message {
+            padding: 16px 20px;
+            border-radius: 16px;
+            max-width: 75%;
+            line-height: 1.5;
+            font-size: 15px;
+        }
+
+        .user {
+            background: #2563eb;
+            align-self: flex-end;
+        }
+
+        .bot {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            align-self: flex-start;
+        }
+
+        /* INPUT */
+        .input-area {
+            padding: 20px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.04);
+        }
+
+        .input-box {
+            max-width: 900px;
+            margin: auto;
+            display: flex;
+            gap: 12px;
+        }
+
+        input {
+            flex: 1;
+            padding: 14px 18px;
+            border-radius: 14px;
+            border: none;
+            outline: none;
+            font-size: 15px;
+        }
+
+        button {
+            padding: 14px 22px;
+            border-radius: 14px;
+            border: none;
+            cursor: pointer;
+            background: #22c55e;
+            color: #022c22;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #16a34a;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            font-size: 12px;
+            opacity: 0.6;
+            padding: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <span>🤖</span>
+    <h1>Chatbot Personal Assistant (RAG)</h1>
+</header>
+
+<div class="chat-container">
+    <div class="chat" id="chat">
+        <div class="message bot">
+            Halo 👋 Saya adalah chatbot personal assistant berbasis RAG.  
+            Silakan tanyakan jadwal, ringkasan, atau dokumen Anda.
+        </div>
+    </div>
+</div>
+
+<div class="input-area">
+    <div class="input-box">
+        <input type="text" id="userInput" placeholder="Ketik pertanyaan Anda...">
+        <button onclick="sendMessage()">Kirim</button>
+    </div>
+</div>
+
+<footer>
+    © 2025 Chatbot Berbasis Retrieval-Augmented Generation
+</footer>
+
+<script>
+    function sendMessage() {
+        const input = document.getElementById("userInput");
+        const chat = document.getElementById("chat");
+
+        if (input.value.trim() === "") return;
+
+        // User message
+        const userMsg = document.createElement("div");
+        userMsg.className = "message user";
+        userMsg.innerText = input.value;
+        chat.appendChild(userMsg);
+
+        // Auto scroll
+        chat.scrollTop = chat.scrollHeight;
+
+        // Simulasi loading AI
+        setTimeout(() => {
+            const botMsg = document.createElement("div");
+            botMsg.className = "message bot";
+            botMsg.innerText =
+                "🤖 (Simulasi RAG)\n\n" +
+                "Saya akan mencari data dari dokumen dan jadwal Anda, lalu memberikan jawaban yang relevan.";
+            chat.appendChild(botMsg);
+            chat.scrollTop = chat.scrollHeight;
+        }, 800);
+
+        input.value = "";
+    }
+</script>
+
+</body>
+</html>

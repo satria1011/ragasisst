@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Ringkasan Harian | RAG Assistant</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #020617, #0f172a, #1e293b);
+            color: #f8fafc;
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(255,255,255,0.04);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        header img {
+            width: 42px;
+            margin-right: 14px;
+        }
+
+        header h1 {
+            font-size: 22px;
+        }
+
+        /* MAIN */
+        main {
+            padding: 40px;
+        }
+
+        .title {
+            margin-bottom: 30px;
+        }
+
+        .title h2 {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .title p {
+            opacity: 0.8;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 30px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 18px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .card h3 {
+            margin-bottom: 16px;
+            font-size: 18px;
+        }
+
+        label {
+            font-size: 14px;
+            opacity: 0.85;
+        }
+
+        textarea, select {
+            width: 100%;
+            margin-top: 6px;
+            margin-bottom: 16px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #38bdf8;
+            border: none;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0ea5e9;
+        }
+
+        .result {
+            background: rgba(255,255,255,0.06);
+            border-radius: 14px;
+            padding: 18px;
+            font-size: 14px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .back {
+            margin-top: 35px;
+            text-align: center;
+        }
+
+        .back a {
+            color: #38bdf8;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="logo.png" alt="Logo">
+    <h1>RAG Personal Assistant</h1>
+</header>
+
+<main>
+    <div class="title">
+        <h2>📄 Ringkasan Harian</h2>
+        <p>Hasilkan ringkasan otomatis dari jadwal dan dokumen harian.</p>
+    </div>
+
+    <div class="container">
+        <!-- INPUT -->
+        <div class="card">
+            <h3>Sumber Ringkasan</h3>
+
+            <label>Pilih Sumber</label>
+            <select>
+                <option>Gabungan Jadwal & Dokumen</option>
+                <option>Hanya Jadwal</option>
+                <option>Hanya Dokumen</option>
+            </select>
+
+            <label>Masukkan Teks / Catatan</label>
+            <textarea rows="6" placeholder="Tempelkan catatan, hasil rapat, atau ringkasan aktivitas di sini..."></textarea>
+
+            <button onclick="generateSummary()">Buat Ringkasan</button>
+        </div>
+
+        <!-- OUTPUT -->
+        <div class="card">
+            <h3>Hasil Ringkasan</h3>
+            <div class="result" id="summaryResult">
+                Ringkasan harian akan ditampilkan di sini setelah proses dilakukan.
+            </div>
+        </div>
+    </div>
+
+    <div class="back">
+        <a href="dashboard.html">← Kembali ke Dashboard</a>
+    </div>
+</main>
+
+<script>
+    function generateSummary() {
+        document.getElementById("summaryResult").innerHTML =
+            "📌 <b>Ringkasan Hari Ini:</b><br><br>" +
+            "• Terdapat 3 agenda utama yang dijadwalkan hari ini.<br>" +
+            "• Fokus kegiatan pada rapat koordinasi dan penyusunan laporan.<br>" +
+            "• Tidak ada konflik jadwal yang terdeteksi.<br><br>" +
+            "<i>Ringkasan ini dihasilkan secara otomatis menggunakan konsep RAG.</i>";
+    }
+</script>
+
+</body>
+</html>
